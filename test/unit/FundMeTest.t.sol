@@ -12,7 +12,6 @@ contract FundMeTest is Test {
     uint256 STARTING_BALANCE = 10 ether;
     uint256 GAS_PRICE = 1;
 
-
     function setUp() public {
         //fundMe = new FundMe(0x694AA1769357215DE4FAC081bf1f309aDC325306);
         DeployFundMe deployFundMe = new DeployFundMe();
@@ -65,15 +64,13 @@ contract FundMeTest is Test {
         address funder = fundMe.getFunders(0);
         console.log("Funder:", funder, "\nUSER:", USER);
         assertEq(funder, USER);
-
     }
 
     modifier funded() {
         vm.prank(USER);
         fundMe.fund{value: SEND_VALUE}();
         _;
-
-    } 
+    }
 
     function testWithdrawFailsIfNotUser() public funded {
         vm.prank(address(this));
@@ -101,7 +98,6 @@ contract FundMeTest is Test {
         uint256 endingFundMeBalance = address(fundMe).balance;
         assertEq(endingFundMeBalance, 0);
         assertEq(startingOwnerBalance + startingFundMeBalance, endingOwnerBalance);
-
     }
 
     function testWithdrawFromMultipleFunders() public {
@@ -110,7 +106,7 @@ contract FundMeTest is Test {
         uint160 startingFunderIndex = 1;
         for (uint160 i = startingFunderIndex; i < numberOfFunders; i++) {
             hoax(address(i), STARTING_BALANCE); //hoax creates (prank) and funds an address at the same time.
-            fundMe.fund{value: SEND_VALUE}(); 
+            fundMe.fund{value: SEND_VALUE}();
         }
         uint256 startingOwnerBalance = fundMe.getOwner().balance;
         uint256 startingFundMeBalance = address(fundMe).balance;
@@ -122,7 +118,6 @@ contract FundMeTest is Test {
         //assert
         assertEq(address(fundMe).balance, 0);
         assertEq(startingOwnerBalance + startingFundMeBalance, fundMe.getOwner().balance);
-
     }
 
     function testWithdrawFromMultipleFundersCheaper() public {
@@ -131,7 +126,7 @@ contract FundMeTest is Test {
         uint160 startingFunderIndex = 1;
         for (uint160 i = startingFunderIndex; i < numberOfFunders; i++) {
             hoax(address(i), STARTING_BALANCE); //hoax creates (prank) and funds an address at the same time.
-            fundMe.fund{value: SEND_VALUE}(); 
+            fundMe.fund{value: SEND_VALUE}();
         }
         uint256 startingOwnerBalance = fundMe.getOwner().balance;
         uint256 startingFundMeBalance = address(fundMe).balance;
@@ -149,5 +144,5 @@ contract FundMeTest is Test {
 /* Types of test
    1. Unit - testing a specific part of our code
    2. intergrated- testing how our code work with other parts of our code
-   3. forked- testing our code on a simulated real environment 
+   3. forked- testing our code on a simulated real environment
    4. Staging - testing our code in  real environment that is not a prod*/

@@ -4,7 +4,6 @@
 //SPDX-License-Identifier;
 pragma solidity ^0.8.18;
 
-
 //This is our intergration script. Its purpose is to intergrate multiple parts of our code for testing.
 
 import {Script, console} from "forge-std/Script.sol";
@@ -29,7 +28,6 @@ contract FundFundMe is Script {
 }
 
 contract WithdrawFundMe is Script {
-
     function withdrawFundMe(address mostRecentlyDeployed) public {
         vm.startBroadcast();
         FundMe(payable(mostRecentlyDeployed)).withdraw(); //type casting the latest address into a fundMe type

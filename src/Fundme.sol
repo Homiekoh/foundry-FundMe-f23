@@ -23,7 +23,6 @@ contract FundMe {
         s_priceFeed = AggregatorV3Interface(priceFeed);
     }
 
-
     //FUNCTIONS
     function fund() public payable {
         require(msg.value.getConversionRate(s_priceFeed) >= MINIMUM_USD, "You need to spend more ETH!");
@@ -43,15 +42,13 @@ contract FundMe {
 
     function cheaperWithdraw() public onlyOwner {
         uint256 fundersLength = s_funders.length;
-        for (uint256 funderIndex = 0; funderIndex < fundersLength; funderIndex++){
+        for (uint256 funderIndex = 0; funderIndex < fundersLength; funderIndex++) {
             address funder = s_funders[funderIndex];
             s_addressToAmountFunded[funder] = 0;
         }
         s_funders = new address[](0);
         (bool callSuccess,) = payable(msg.sender).call{value: address(this).balance}("");
-        require(callSuccess, "Call failed"); 
-
-
+        require(callSuccess, "Call failed");
     }
 
     function withdraw() public onlyOwner {
@@ -80,42 +77,22 @@ contract FundMe {
         fund();
     }
 
-    /* 
+    /*
     view / pure functions (Getters)
     */
 
-   function getAddressToAmountFunded(address fundingAddress) external view returns (uint256) {
+    function getAddressToAmountFunded(address fundingAddress) external view returns (uint256) {
         return s_addressToAmountFunded[fundingAddress];
-   }
+    }
 
-   function getFunders(uint256 index) external view returns (address) {
+    function getFunders(uint256 index) external view returns (address) {
         return s_funders[index];
-   }
+    }
 
-   function getOwner() external view returns (address) {
+    function getOwner() external view returns (address) {
         return i_owner;
-   }
+    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // Concepts we didn't cover yet (will cover in later sections)
 // 1. Enum
